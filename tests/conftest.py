@@ -11,17 +11,12 @@ Strategy
 from __future__ import annotations
 
 import uuid
-from typing import Any
-from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.core.auth import CurrentUser
 from app.main import app
-
-
-
 
 # Reusable IDs
 

@@ -5,9 +5,10 @@ import os
 import sys
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
+
+from alembic import context
 
 # Add project root to sys.path so app imports work correctly
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -21,8 +22,8 @@ if config.config_file_name is not None:
 
 # Import Base — must come after sys.path insert and import all models so
 # Alembic autogenerate can discover every table.
-from app.infrastructure.database.base import Base  # noqa: E402
 import app.infrastructure.database.models  # noqa: E402, F401 — registers all ORM models
+from app.infrastructure.database.base import Base  # noqa: E402
 
 target_metadata = Base.metadata
 

@@ -14,14 +14,12 @@ from datetime import datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
-import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from app.core.auth import CurrentUser, platform_auth
 from app.dependencies import get_persona_service
 from app.main import app
-
 
 # Helpers
 
@@ -428,9 +426,10 @@ class TestSearchPersonas:
 class TestCacheIntegration:
     def test_get_persona_uses_cache_hit(self):
         """When cache returns data the service should NOT be called."""
+        from unittest.mock import AsyncMock, MagicMock
+
         from app.cache.persona_cache import PersonaCache
         from app.dependencies import get_persona_cache
-        from unittest.mock import AsyncMock, MagicMock
 
         # Build a mock cache that returns a valid persona JSON
         mock_cache = MagicMock(spec=PersonaCache)
@@ -457,9 +456,10 @@ class TestCacheIntegration:
 
     def test_patch_persona_invalidates_cache(self):
         """PATCH should call cache.invalidate after updating the persona."""
+        from unittest.mock import AsyncMock, MagicMock
+
         from app.cache.persona_cache import PersonaCache
         from app.dependencies import get_persona_cache
-        from unittest.mock import AsyncMock, MagicMock
 
         updated = _persona(ALICE_ID, "NovaX")
         svc = _mock_service(update=updated)
@@ -479,9 +479,10 @@ class TestCacheIntegration:
 
     def test_delete_persona_invalidates_cache(self):
         """DELETE should call cache.invalidate after removing the persona."""
+        from unittest.mock import AsyncMock, MagicMock
+
         from app.cache.persona_cache import PersonaCache
         from app.dependencies import get_persona_cache
-        from unittest.mock import AsyncMock, MagicMock
 
         svc = _mock_service(delete=None)
 

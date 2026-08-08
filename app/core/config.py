@@ -25,8 +25,8 @@ class Settings(BaseSettings):
     port: int = 8001
     cors_origins: list[str] = Field(default=["http://localhost:3000"])
 
-    database_url: str
-    redis_url: str
+    database_url: str = ""
+    redis_url: str = ""
 
     # --- Auth ---
     # When False: MVP mode — callers authenticate with X-Service-Token header
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
     batch_max_ids: int = Field(default=100, ge=1, le=500)
 
     @model_validator(mode="after")
-    def _validate(self) -> "Settings":
+    def _validate(self) -> Settings:
         if self.environment == "production" and "*" in self.cors_origins:
             raise ValueError(
                 "CORS_ORIGINS cannot be '*' in production. "

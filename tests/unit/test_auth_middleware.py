@@ -8,12 +8,11 @@ from __future__ import annotations
 import uuid
 
 import pytest
-from fastapi import FastAPI, Depends
+from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
 from app.core.auth import CurrentUser, platform_auth
 from app.core.config import settings
-
 
 # Minimal test app wired to the real platform_auth dependency
 _test_app = FastAPI()

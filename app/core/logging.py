@@ -7,7 +7,6 @@ import structlog
 
 from app.core.config import settings
 
-
 # Noisy third-party loggers suppressed in non-debug mode.
 _SUPPRESSED_LOGGERS = (
     "uvicorn.access",   # per-request lines handled by our middleware

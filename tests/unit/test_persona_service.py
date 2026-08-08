@@ -13,8 +13,6 @@ import pytest
 
 from app.services.persona_service import PersonaService
 
-
-
 # Fixtures
 
 

@@ -34,9 +34,11 @@ class PersonaCache:
     async def get_raw(self, user_id: uuid.UUID) -> str | None:
         """Return a cached raw JSON string, or ``None`` on cache miss or error."""
         try:
-            value: str | None = await self._redis.get(self._key(user_id))
-            if value is not None:
-                logger.debug("persona_cache_hit", user_id=str(user_id))
+            raw = await self._redis.get(self._key(user_id))
+            if raw is None:
+                return None
+            value: str = raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+            logger.debug("persona_cache_hit", user_id=str(user_id))
             return value
         except Exception as exc:
             # Redis unavailable — degrade gracefully, do not 500.

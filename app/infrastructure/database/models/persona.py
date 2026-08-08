@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, Index, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.infrastructure.database.base import Base
+
+if TYPE_CHECKING:
+    from app.infrastructure.database.models.preferences import PersonaPreferences
 
 
 class Persona(Base):
@@ -43,7 +47,7 @@ class Persona(Base):
     )
 
     # Relationship — loaded on demand; not eagerly fetched on public reads.
-    preferences: Mapped["PersonaPreferences"] = relationship(  # noqa: F821
+    preferences: Mapped[PersonaPreferences] = relationship(  # noqa: F821
         back_populates="persona",
         uselist=False,
         lazy="select",

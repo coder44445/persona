@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, ForeignKey, Text, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.infrastructure.database.base import Base
+
+if TYPE_CHECKING:
+    from app.infrastructure.database.models.persona import Persona
 
 
 class PersonaPreferences(Base):
@@ -40,6 +44,6 @@ class PersonaPreferences(Base):
         default=datetime.utcnow,
     )
 
-    persona: Mapped["Persona"] = relationship(  # noqa: F821
+    persona: Mapped[Persona] = relationship(  # noqa: F821
         "Persona", back_populates="preferences"
     )
