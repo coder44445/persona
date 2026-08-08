@@ -40,6 +40,6 @@ class PersonaPreferences(Base):
         default=datetime.utcnow,
     )
 
-    persona: Mapped[str] = relationship(  # noqa: F821
-        back_populates="preferences"
+    persona: Mapped["Persona"] = relationship(  # noqa: F821
+        "Persona", back_populates="preferences"
     )
