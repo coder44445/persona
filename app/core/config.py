@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     host: str
     port: int
     cors_origins: list[str]
+    cors_allow_credentials: bool
+    cors_allow_methods: list[str]
+    cors_allow_headers: list[str]
 
     database_url: str
     redis_url: str
