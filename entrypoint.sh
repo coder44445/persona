@@ -13,4 +13,4 @@ RELOAD_FLAG=""
 if [ "${UVICORN_RELOAD:-0}" = "1" ] || [ "${UVICORN_RELOAD:-}" = "true" ]; then
   RELOAD_FLAG="--reload"
 fi
-exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8001} --workers ${UVICORN_WORKERS:-1} ${RELOAD_FLAG}
+exec uvicorn app.main:app --host "${HOST}" --port "${PORT}" --workers ${UVICORN_WORKERS:-1} ${RELOAD_FLAG}

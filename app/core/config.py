@@ -8,7 +8,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Application configuration loaded from environment variables."""
+    """Application configuration loaded from environment variables.
+
+    Every field is **required** — there are no hardcoded defaults.
+    Set all values in the ``.env`` file (or export them as real env vars).
+    The app will fail fast with a clear Pydantic ``ValidationError`` if any
+    required variable is missing or invalid.
+    """
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -17,42 +23,42 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = Field(default="Persona Service")
-    environment: Literal["development", "staging", "production"] = "development"
-    debug: bool = False
+    app_name: str
+    environment: Literal["development", "staging", "production"]
+    debug: bool
 
-    host: str = "0.0.0.0"
-    port: int = 8001
-    cors_origins: list[str] = Field(default=["http://localhost:3000"])
+    host: str
+    port: int
+    cors_origins: list[str]
 
-    database_url: str = ""
-    redis_url: str = ""
+    database_url: str
+    redis_url: str
 
     # --- Auth ---
     # When False: MVP mode — callers authenticate with X-Service-Token header
     #             and identity is supplied via X-User-Id / X-User-Roles headers.
     # When True:  Full JWT mode — Authorization: Bearer <token> verified against
     #             Identity's JWKS with Redis-backed fast revocation.
-    platform_auth_enabled: bool = False
-    service_api_key: str = "change-me-in-production"
+    platform_auth_enabled: bool
+    service_api_key: str
 
-    jwks_url: str = ""
-    jwt_issuer: str = ""
-    jwt_audience: str = "persona-service"
+    jwks_url: str
+    jwt_issuer: str
+    jwt_audience: str
 
     # --- Cache ---
     # TTL for persona read cache entries in Redis (seconds).
     # Stale-for-a-minute display names are an acceptable trade-off for read performance.
-    persona_cache_ttl: int = Field(default=60, ge=5, le=3600)
+    persona_cache_ttl: int = Field(ge=5, le=3600)
 
     # --- Webhooks ---
     # HMAC-SHA256 secret used by Identity to sign /webhooks/identity requests.
     # Set webhook_secret_previous during rotation so both old and new keys are accepted.
-    webhook_secret: str = ""
-    webhook_secret_previous: str = ""
+    webhook_secret: str
+    webhook_secret_previous: str
 
     # --- Limits ---
-    batch_max_ids: int = Field(default=100, ge=1, le=500)
+    batch_max_ids: int = Field(ge=1, le=500)
 
     @model_validator(mode="after")
     def _validate(self) -> Settings:
